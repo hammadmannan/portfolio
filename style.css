@@ -1,0 +1,230 @@
+/* =========================================
+   1. SETUP & RESETS
+   ========================================= */
+   :root {
+    --bg-color: #050505;
+    --text-color: #e0e0e0;
+    --accent: #ff3333; /* Vibrant Red for Impact */
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none; /* Hide default cursor for custom one */
+}
+
+::-webkit-scrollbar { width: 0px; background: transparent; }
+
+.noise-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+}
+
+/* =========================================
+   2. CUSTOM CURSOR
+   ========================================= */
+.cursor {
+    width: 8px; height: 8px; background: var(--text-color);
+    border-radius: 50%; position: fixed; pointer-events: none; z-index: 10000;
+    mix-blend-mode: difference; transition: transform 0.1s;
+}
+
+.cursor-follower {
+    width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease-out;
+}
+
+body.hovered .cursor { transform: scale(4); background: var(--accent); }
+body.hovered .cursor-follower { transform: scale(1.5); border-color: transparent; }
+
+@media (hover: none) and (pointer: coarse) {
+    .cursor, .cursor-follower { display: none !important; }
+    html, body, a, button { cursor: auto !important; }
+}
+
+/* =========================================
+   3. PRELOADER
+   ========================================= */
+.preloader {
+    position: fixed; inset: 0; background: #000; z-index: 2000;
+    display: flex; justify-content: center; align-items: center;
+}
+.counter { font-family: var(--font-display); font-size: 4rem; font-weight: 800; color: var(--accent); }
+
+/* =========================================
+   4. NAVIGATION
+   ========================================= */
+.header {
+    position: fixed; top: 0; width: 100%; padding: 40px 50px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 1001;
+    mix-blend-mode: difference;
+}
+
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: 1px; }
+.logo .dot { color: var(--accent); }
+
+.menu-btn { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.btn-text { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; }
+.hamburger { display: flex; flex-direction: column; gap: 6px; width: 30px; }
+.hamburger span { width: 100%; height: 2px; background: #fff; transition: 0.3s; }
+
+.menu-overlay {
+    position: fixed; inset: 0; background: var(--accent); z-index: 1000;
+    transform: translateY(-100%); transition: 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex; justify-content: center; align-items: center;
+}
+.menu-overlay.active { transform: translateY(0); }
+
+.menu-links { display: flex; flex-direction: column; text-align: center; gap: 20px; }
+.menu-link {
+    font-family: var(--font-display); font-size: 4rem; font-weight: 800;
+    color: #000; text-decoration: none; position: relative; overflow: hidden;
+    line-height: 1; transition: 0.3s;
+}
+.menu-link:hover { -webkit-text-stroke: 1px #000; color: transparent; }
+
+/* =========================================
+   5. HERO SECTION
+   ========================================= */
+.hero-section {
+    height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 5vw;
+}
+
+.hero-title {
+    font-family: var(--font-display); font-size: 8vw; line-height: 0.85; text-transform: uppercase;
+}
+
+.hero-title .line { overflow: hidden; display: block; }
+.hero-title .word { display: inline-block; transform: translateY(100%); }
+.hero-title .outline { -webkit-text-stroke: 1px rgba(255,255,255,0.5); color: transparent; transition: 0.5s; }
+.hero-title .outline:hover { color: var(--accent); -webkit-text-stroke: 0; }
+
+.hero-footer {
+    position: absolute; bottom: 50px; left: 50px; right: 50px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+}
+.scroll-indicator { font-size: 0.8rem; letter-spacing: 2px; opacity: 0.6; }
+
+/* =========================================
+   6. MARQUEE
+   ========================================= */
+.marquee-section { padding: 80px 0; background: var(--bg-color); border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); overflow: hidden; }
+.marquee-track { white-space: nowrap; overflow: hidden; }
+.marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+.marquee-content span { font-family: var(--font-display); font-size: 4rem; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.2); margin-right: 50px; }
+
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* =========================================
+   7. WORK (Horizontal Scroll)
+   ========================================= */
+.work-section {
+    position: relative; height: 100vh; display: flex; align-items: center; overflow: hidden;
+}
+
+.section-title {
+    position: absolute; left: 5vw; top: 10vh; z-index: 2;
+    font-family: var(--font-display); font-size: 3rem; line-height: 1;
+}
+
+.work-container { display: flex; gap: 5vw; padding-left: 25vw; padding-right: 10vw; }
+
+.project-item {
+    width: 50vw; height: 60vh; position: relative; flex-shrink: 0;
+    transition: transform 0.5s;
+}
+.project-item:hover { transform: scale(0.98); }
+
+.project-image { width: 100%; height: 100%; overflow: hidden; border-radius: 4px; position: relative; }
+.project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+.project-item:hover img { transform: scale(1.1); }
+
+.project-info {
+    position: absolute; bottom: -50px; left: 0;
+    display: flex; align-items: baseline; gap: 20px;
+}
+.project-info h3 { font-family: var(--font-display); font-size: 2rem; }
+.project-info p { color: var(--accent); font-family: 'Space Mono', monospace; }
+.p-id { font-size: 4rem; opacity: 0.1; font-weight: 800; font-family: var(--font-display); position: absolute; top: -50px; right: -20px; }
+
+/* =========================================
+   8. EXPERIENCE SECTION (New)
+   ========================================= */
+.experience-section {
+    padding: 150px 5vw; background: var(--bg-color); z-index: 10; position: relative;
+}
+.section-title-static { font-family: var(--font-display); font-size: 3rem; margin-bottom: 80px; }
+
+.experience-list { border-top: 1px solid rgba(255,255,255,0.1); }
+
+.exp-item {
+    padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: grid; grid-template-columns: 1fr 2fr 2fr; align-items: start;
+    transition: 0.3s;
+}
+
+.exp-item:hover { background: rgba(255,255,255,0.02); padding-left: 20px; padding-right: 20px; }
+
+.exp-year { font-family: 'Space Grotesk', monospace; color: var(--accent); font-size: 1rem; }
+.exp-info h3 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 5px; }
+.exp-role { color: #888; font-size: 1rem; }
+.exp-desc { color: #666; font-size: 0.95rem; max-width: 300px; }
+
+/* =========================================
+   9. ABOUT & FOOTER
+   ========================================= */
+.about-section { padding: 100px 5vw; display: flex; justify-content: center; }
+.small-container { max-width: 1000px; width: 100%; }
+.big-text { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.4; }
+.highlight { color: var(--accent); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin-top: 100px; }
+.stat-box h4 { font-size: 3rem; font-family: var(--font-display); }
+.stat-box span { color: #666; text-transform: uppercase; letter-spacing: 2px; }
+
+.footer-section {
+    height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: #000; position: relative;
+}
+.footer-cta a {
+    font-family: var(--font-display); font-size: 10vw; color: var(--text-color);
+    text-decoration: none; font-weight: 800; transition: color 0.3s;
+}
+.footer-cta a:hover { color: var(--accent); }
+
+.footer-bottom {
+    position: absolute; bottom: 50px; width: 100%; padding: 0 50px;
+    display: flex; justify-content: space-between;
+}
+.socials a { color: #fff; margin-right: 30px; text-decoration: none; text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; }
+.socials a:hover { color: var(--accent); }
+
+/* =========================================
+   10. RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .header { padding: 20px; }
+    .hero-title { font-size: 14vw; }
+    
+    .work-section { height: auto; display: block; padding-top: 100px; }
+    .section-title { position: relative; left: 20px; margin-bottom: 40px; }
+    .work-container { flex-direction: column; padding: 0 20px; gap: 80px; }
+    .project-item { width: 100%; height: 50vh; }
+    
+    /* Mobile Experience */
+    .exp-item { grid-template-columns: 1fr; gap: 15px; }
+    .exp-desc { max-width: 100%; }
+    
+    .menu-link { font-size: 2.5rem; }
+    .stats-grid { grid-template-columns: 1fr; text-align: center; }
+    .footer-bottom { flex-direction: column; align-items: center; gap: 20px; }
+    .socials a { margin: 0 10px; }
+}

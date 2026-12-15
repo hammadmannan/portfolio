@@ -1,0 +1,44 @@
+# Hammad Mannan — Front-End Web Developer & SaaS UI Engineer
+
+> Official developer portfolio and factual profile for Hammad Mannan, a Front-End Web Developer and SaaS UI Engineer based in Karachi, Pakistan.
+
+## Identity
+- **Full Name:** Hammad Mannan
+- **Role:** Front-End Web Developer & SaaS UI Engineer
+- **Location:** Karachi, Pakistan
+- **Canonical Website:** https://hammadmannan.netlify.app
+- **Email:** thehammadmannan@gmail.com
+
+## Core Tech Stack
+- **Frontend & UI Architecture:** React, Next.js, TypeScript, Tailwind CSS, Framer Motion
+- **Backend & Web Platforms:** Laravel, Inertia.js, GrapesJS
+- **Specialties:** Multi-tenant SaaS dashboards, role-based web portals, Apple-inspired minimalist design systems, accessible responsive interfaces, and Core Web Vitals optimization.
+
+## Flagship Projects
+
+### 1. Multi-Tenant Food Delivery SaaS Platform
+- **Problem:** Food delivery businesses needed a unified multi-tenant SaaS ecosystem to coordinate ordering, kitchen operations, partner management, and live delivery workflows without switching disconnected tools.
+- **Architecture & Stack:** Built four dedicated, role-specific web portals—Customer ordering portal, Restaurant Owner operations dashboard, Partner portal, and Rider/Delivery interface—using React, TypeScript, Tailwind CSS, and Laravel/Inertia.js.
+- **Outcome:** Delivered a cohesive, responsive multi-tenant UI architecture supporting multi-role workflows with fast state transitions and consistent design tokens across all portals.
+
+### 2. AutoMailer — Automation & Outreach Software
+- **Problem:** Growth and operations teams needed a streamlined web workspace to author reusable email templates and automate structured outreach campaigns without relying on bloated enterprise tools.
+- **Architecture & Stack:** Engineered a modular outreach and campaign builder UI using React, TypeScript, Tailwind CSS, Laravel, and GrapesJS for visual template editing.
+- **Outcome:** Enabled rapid template composition, campaign scheduling workflows, and clean delivery analytics inside a minimalist, high-contrast web interface.
+
+### 3. Dotgix Technologies — Digital Agency & SaaS Engineering
+- **Problem:** Global clients needed pixel-accurate marketing sites, e-commerce storefronts, and interactive SaaS frontends with fast load times and strong conversion clarity.
+- **Architecture & Stack:** Built production web applications and agency sites with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion, alongside Career Map and client dashboard work.
+- **Outcome:** Delivered 20+ responsive client interfaces and SaaS modules with high visual fidelity, strong accessibility, and smooth micro-interactions.
+
+## Experience
+- **Front-End Developer — Dotgix Technologies (2024 – Present):** Engineering responsive SaaS UI architectures, multi-tenant web portals, and interactive Next.js/React frontends for global clients.
+- **Junior Developer (Intern) — Dotgix Technologies (2024):** Built foundational React component libraries, modern Tailwind CSS layouts, and interactive client deliverables.
+- **Career Map & SaaS Engineering Background:** Focused on product-minded front-end architecture, scalable component systems, and clean user journeys.
+
+## Verified Contact & Social Profiles
+- **Portfolio:** https://hammadmannan.netlify.app
+- **GitHub:** https://github.com/hammadmannan
+- **LinkedIn:** https://www.linkedin.com/in/hammadmannan <!-- TODO: Verify exact LinkedIn handle -->
+- **Instagram:** https://www.instagram.com/hammadmannan7
+- **Email:** mailto:thehammadmannan@gmail.com

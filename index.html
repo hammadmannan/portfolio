@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hammad Mannan — Front-End Web Developer &amp; SaaS Engineer in Karachi</title>
+    <meta
+      name="description"
+      content="Hammad Mannan is a Front-End Web Developer &amp; SaaS UI Engineer in Karachi, Pakistan specializing in React, Next.js, TypeScript, and Tailwind CSS products."
+    />
+    <meta name="author" content="Hammad Mannan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://hammadmannan.netlify.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hammad Mannan Portfolio" />
+    <meta
+      property="og:title"
+      content="Hammad Mannan — Front-End Web Developer &amp; SaaS Engineer in Karachi"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio of Hammad Mannan, Front-End Web Developer &amp; SaaS UI Engineer in Karachi, Pakistan building React, Next.js, TypeScript, and Tailwind CSS applications."
+    />
+    <meta property="og:url" content="https://hammadmannan.netlify.app/" />
+    <meta
+      property="og:image"
+      content="https://hammadmannan.netlify.app/images/restaurant-management-system-work.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Hammad Mannan — Multi-Tenant Food Delivery SaaS Platform UI"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Hammad Mannan — Front-End Web Developer &amp; SaaS Engineer in Karachi"
+    />
+    <meta
+      name="twitter:description"
+      content="Front-End Web Developer &amp; SaaS UI Engineer in Karachi building scalable React, Next.js, TypeScript, and Tailwind CSS platforms."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hammadmannan.netlify.app/images/restaurant-management-system-work.png"
+    />
+
+    <!-- Theme color for adaptive browser chrome -->
+    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)" />
+
+    <!-- Inter font for crisp Apple-inspired typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) for Search & Generative Engines (GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://hammadmannan.netlify.app/#person",
+            "name": "Hammad Mannan",
+            "url": "https://hammadmannan.netlify.app",
+            "image": "https://hammadmannan.netlify.app/images/profile.jpg",
+            "jobTitle": "Front-End Web Developer",
+            "description": "Front-End Web Developer & SaaS UI Engineer in Karachi, Pakistan specializing in React, Next.js, TypeScript, Tailwind CSS, Framer Motion, Laravel, and GrapesJS.",
+            "email": "mailto:thehammadmannan@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Karachi",
+              "addressCountry": "Pakistan"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Dotgix Technologies"
+            },
+            "knowsAbout": [
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Tailwind CSS",
+              "Framer Motion",
+              "SaaS UI Architecture",
+              "Laravel",
+              "GrapesJS"
+            ],
+            "sameAs": [
+              "https://github.com/hammadmannan",
+              "https://www.linkedin.com/in/hammadmannan",
+              "https://www.instagram.com/hammadmannan7"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://hammadmannan.netlify.app/#website",
+            "url": "https://hammadmannan.netlify.app/",
+            "name": "Hammad Mannan — Front-End Web Developer & SaaS Engineer",
+            "description": "Developer portfolio, SaaS case studies, and engineering profile of Hammad Mannan in Karachi, Pakistan.",
+            "publisher": {
+              "@id": "https://hammadmannan.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://hammadmannan.netlify.app/#project-food-delivery-saas",
+            "name": "Multi-Tenant Food Delivery SaaS Platform",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Multi-tenant food delivery SaaS ecosystem featuring Customer, Restaurant Owner, Partner, and Rider/Delivery web portals built with React, TypeScript, Tailwind CSS, and Laravel.",
+            "creator": {
+              "@id": "https://hammadmannan.netlify.app/#person"
+            },
+            "url": "https://hammadmannan.netlify.app/#projects",
+            "image": "https://hammadmannan.netlify.app/images/restaurant-management-system-work.png"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://hammadmannan.netlify.app/#project-automailer",
+            "name": "AutoMailer",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Automation and email outreach web software with visual template editing powered by React, TypeScript, Tailwind CSS, Laravel, and GrapesJS.",
+            "creator": {
+              "@id": "https://hammadmannan.netlify.app/#person"
+            },
+            "url": "https://hammadmannan.netlify.app/#projects"
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://hammadmannan.netlify.app/#project-dotgix-saas",
+            "name": "Dotgix Technologies & Career Map Frontend Engineering",
+            "description": "High-performance SaaS UI systems, e-commerce storefronts, and agency web platforms crafted with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.",
+            "creator": {
+              "@id": "https://hammadmannan.netlify.app/#person"
+            },
+            "url": "https://hammadmannan.netlify.app/#experience",
+            "image": "https://hammadmannan.netlify.app/images/dotgix-work.png"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Pre-rendered semantic HTML for search engines, AI crawlers, and zero-JS accessibility -->
+      <header>
+        <nav aria-label="Primary Navigation">
+          <a href="#home">Hammad Mannan</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#stack">Tech Stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <main>
+        <section id="home">
+          <h1>Hammad Mannan — Front-End Web Developer &amp; SaaS UI Engineer</h1>
+          <p>
+            Based in Karachi, Pakistan. Designing and engineering minimalist, high-contrast SaaS
+            platforms and web applications with React, Next.js, TypeScript, Tailwind CSS, Framer
+            Motion, Laravel, and GrapesJS.
+          </p>
+          <ul>
+            <li><a href="https://github.com/hammadmannan" rel="me noopener noreferrer">GitHub</a></li>
+            <!-- TODO: Replace with verified LinkedIn profile URL -->
+            <li><a href="https://www.linkedin.com/in/hammadmannan" rel="me noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/hammadmannan7" rel="me noopener noreferrer">Instagram</a></li>
+            <li><a href="mailto:thehammadmannan@gmail.com">Email Hammad Mannan</a></li>
+          </ul>
+        </section>
+        <section id="projects">
+          <h2>Featured SaaS &amp; Web Engineering Projects</h2>
+          <article>
+            <h3>Multi-Tenant Food Delivery SaaS Platform</h3>
+            <p>
+              Customer, Restaurant Owner, Partner, and Rider/Delivery web portals built with React,
+              TypeScript, Tailwind CSS, and Laravel/Inertia.js.
+            </p>
+          </article>
+          <article>
+            <h3>AutoMailer — Automation &amp; Outreach Software</h3>
+            <p>
+              Modular email automation and visual template editor built with React, TypeScript,
+              Tailwind CSS, Laravel, and GrapesJS.
+            </p>
+          </article>
+          <article>
+            <h3>Dotgix Technologies &amp; Career Map Frontend Systems</h3>
+            <p>
+              Production SaaS UI engineering, e-commerce storefronts, and interactive agency platforms
+              built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
+            </p>
+          </article>
+        </section>
+        <section id="experience">
+          <h2>Experience</h2>
+          <p>Front-End Developer at Dotgix Technologies (2024 – Present) and Junior Developer Intern (2024), Karachi, Pakistan.</p>
+        </section>
+        <section id="contact">
+          <h2>Contact Hammad Mannan</h2>
+          <p>Email: <a href="mailto:thehammadmannan@gmail.com">thehammadmannan@gmail.com</a></p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
