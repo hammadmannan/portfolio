@@ -15,16 +15,6 @@ export function Footer() {
           <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
             {IDENTITY.fullName}
           </p>
-          <p className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-            © {new Date().getFullYear()} {IDENTITY.fullName} · {IDENTITY.location} ·{' '}
-            <a
-              href="/llms.txt"
-              className="underline decoration-dotted underline-offset-4 hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              llms.txt
-            </a>
-          </p>
         </div>
 
         <SocialLinks variant="minimal" />
