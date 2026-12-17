@@ -1,11 +1,18 @@
 export interface SocialProfile {
-  id: 'github' | 'linkedin' | 'instagram' | 'email';
+  id:
+    | 'instagram'
+    | 'github'
+    | 'linkedin'
+    | 'x'
+    | 'youtube'
+    | 'facebook'
+    | 'linktree'
+    | 'email';
   label: string;
   handle: string;
   href: string;
   ariaLabel: string;
   external: boolean;
-  isPlaceholder?: boolean;
 }
 
 export interface ProjectCaseStudy {
@@ -70,12 +77,42 @@ export const SOCIAL_LINKS: SocialProfile[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'in/hammadmannan',
-    // TODO: Replace with Hammad Mannan's exact verified LinkedIn profile URL
-    href: 'https://www.linkedin.com/in/hammadmannan',
+    handle: 'in/hammad-mannan',
+    href: 'https://www.linkedin.com/in/hammad-mannan-777951275',
     ariaLabel: 'Connect with Hammad Mannan on LinkedIn',
     external: true,
-    isPlaceholder: true,
+  },
+  {
+    id: 'x',
+    label: 'X',
+    handle: '@thehammadmannan',
+    href: 'https://x.com/thehammadmannan',
+    ariaLabel: 'Follow Hammad Mannan on X',
+    external: true,
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    handle: 'YouTube Channel',
+    href: 'https://www.youtube.com/channel/UCju0a4NLzv5Dg4_wp4GRRNg',
+    ariaLabel: 'Subscribe to Hammad Mannan on YouTube',
+    external: true,
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: 'Facebook Profile',
+    href: 'https://www.facebook.com/share/175e7yNabv/',
+    ariaLabel: 'Connect with Hammad Mannan on Facebook',
+    external: true,
+  },
+  {
+    id: 'linktree',
+    label: 'Linktree',
+    handle: 'linktr.ee/hammadmannan',
+    href: 'https://linktr.ee/hammadmannan',
+    ariaLabel: 'View all links for Hammad Mannan on Linktree',
+    external: true,
   },
   {
     id: 'email',

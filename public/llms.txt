@@ -41,5 +41,9 @@
 - **Profile Photo:** https://hammadmannan.netlify.app/images/profile.jpg
 - **Instagram:** https://www.instagram.com/hammadmannan7
 - **GitHub:** https://github.com/hammadmannan
-- **LinkedIn:** https://www.linkedin.com/in/hammadmannan <!-- TODO: Verify exact LinkedIn handle -->
+- **LinkedIn:** https://www.linkedin.com/in/hammad-mannan-777951275
+- **X (Twitter):** https://x.com/thehammadmannan
+- **YouTube:** https://www.youtube.com/channel/UCju0a4NLzv5Dg4_wp4GRRNg
+- **Facebook:** https://www.facebook.com/share/175e7yNabv/
+- **Linktree:** https://linktr.ee/hammadmannan
 - **Email:** mailto:thehammadmannan@gmail.com
