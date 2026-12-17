@@ -11,9 +11,13 @@
     <meta name="author" content="Hammad Mannan" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://hammadmannan.netlify.app/" />
+    <link rel="me" href="https://www.instagram.com/hammadmannan7" />
+    <link rel="me" href="https://github.com/hammadmannan" />
+    <!-- TODO: Replace with verified LinkedIn profile URL -->
+    <link rel="me" href="https://www.linkedin.com/in/hammadmannan" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Hammad Mannan Portfolio" />
     <meta
       property="og:title"
@@ -26,11 +30,13 @@
     <meta property="og:url" content="https://hammadmannan.netlify.app/" />
     <meta
       property="og:image"
-      content="https://hammadmannan.netlify.app/images/restaurant-management-system-work.png"
+      content="https://hammadmannan.netlify.app/images/profile.jpg"
     />
+    <meta property="og:image:width" content="365" />
+    <meta property="og:image:height" content="381" />
     <meta
       property="og:image:alt"
-      content="Hammad Mannan — Multi-Tenant Food Delivery SaaS Platform UI"
+      content="Hammad Mannan — Front-End Web Developer &amp; SaaS UI Engineer in Karachi"
     />
     <meta property="og:locale" content="en_US" />
 
@@ -46,7 +52,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://hammadmannan.netlify.app/images/restaurant-management-system-work.png"
+      content="https://hammadmannan.netlify.app/images/profile.jpg"
     />
 
     <!-- Theme color for adaptive browser chrome -->
@@ -80,11 +86,34 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ImageObject",
+            "@id": "https://hammadmannan.netlify.app/#primaryimage",
+            "url": "https://hammadmannan.netlify.app/images/profile.jpg",
+            "contentUrl": "https://hammadmannan.netlify.app/images/profile.jpg",
+            "width": 365,
+            "height": 381,
+            "caption": "Hammad Mannan — Front-End Web Developer & SaaS UI Engineer"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://hammadmannan.netlify.app/#profilepage",
+            "url": "https://hammadmannan.netlify.app/",
+            "name": "Hammad Mannan — Front-End Web Developer & SaaS Engineer in Karachi",
+            "mainEntity": {
+              "@id": "https://hammadmannan.netlify.app/#person"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://hammadmannan.netlify.app/#primaryimage"
+            }
+          },
+          {
             "@type": "Person",
             "@id": "https://hammadmannan.netlify.app/#person",
             "name": "Hammad Mannan",
             "url": "https://hammadmannan.netlify.app",
-            "image": "https://hammadmannan.netlify.app/images/profile.jpg",
+            "image": {
+              "@id": "https://hammadmannan.netlify.app/#primaryimage"
+            },
             "jobTitle": "Front-End Web Developer",
             "description": "Front-End Web Developer & SaaS UI Engineer in Karachi, Pakistan specializing in React, Next.js, TypeScript, Tailwind CSS, Framer Motion, Laravel, and GrapesJS.",
             "email": "mailto:thehammadmannan@gmail.com",
@@ -108,9 +137,9 @@
               "GrapesJS"
             ],
             "sameAs": [
+              "https://www.instagram.com/hammadmannan7",
               "https://github.com/hammadmannan",
-              "https://www.linkedin.com/in/hammadmannan",
-              "https://www.instagram.com/hammadmannan7"
+              "https://www.linkedin.com/in/hammadmannan"
             ]
           },
           {
@@ -177,6 +206,12 @@
       </header>
       <main>
         <section id="home">
+          <img
+            src="/images/profile.jpg"
+            alt="Hammad Mannan — Front-End Web Developer &amp; SaaS UI Engineer in Karachi"
+            width="365"
+            height="381"
+          />
           <h1>Hammad Mannan — Front-End Web Developer &amp; SaaS UI Engineer</h1>
           <p>
             Based in Karachi, Pakistan. Designing and engineering minimalist, high-contrast SaaS
@@ -184,10 +219,10 @@
             Motion, Laravel, and GrapesJS.
           </p>
           <ul>
+            <li><a href="https://www.instagram.com/hammadmannan7" rel="me noopener noreferrer">Instagram</a></li>
             <li><a href="https://github.com/hammadmannan" rel="me noopener noreferrer">GitHub</a></li>
             <!-- TODO: Replace with verified LinkedIn profile URL -->
             <li><a href="https://www.linkedin.com/in/hammadmannan" rel="me noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/hammadmannan7" rel="me noopener noreferrer">Instagram</a></li>
             <li><a href="mailto:thehammadmannan@gmail.com">Email Hammad Mannan</a></li>
           </ul>
         </section>

@@ -38,7 +38,8 @@
 
 ## Verified Contact & Social Profiles
 - **Portfolio:** https://hammadmannan.netlify.app
+- **Profile Photo:** https://hammadmannan.netlify.app/images/profile.jpg
+- **Instagram:** https://www.instagram.com/hammadmannan7
 - **GitHub:** https://github.com/hammadmannan
 - **LinkedIn:** https://www.linkedin.com/in/hammadmannan <!-- TODO: Verify exact LinkedIn handle -->
-- **Instagram:** https://www.instagram.com/hammadmannan7
 - **Email:** mailto:thehammadmannan@gmail.com

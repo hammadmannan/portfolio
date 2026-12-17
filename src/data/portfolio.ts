@@ -52,6 +52,14 @@ export const IDENTITY = {
 
 export const SOCIAL_LINKS: SocialProfile[] = [
   {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@hammadmannan7',
+    href: 'https://www.instagram.com/hammadmannan7',
+    ariaLabel: 'Follow Hammad Mannan on Instagram',
+    external: true,
+  },
+  {
     id: 'github',
     label: 'GitHub',
     handle: '@hammadmannan',
@@ -68,14 +76,6 @@ export const SOCIAL_LINKS: SocialProfile[] = [
     ariaLabel: 'Connect with Hammad Mannan on LinkedIn',
     external: true,
     isPlaceholder: true,
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@hammadmannan7',
-    href: 'https://www.instagram.com/hammadmannan7',
-    ariaLabel: 'Follow Hammad Mannan on Instagram',
-    external: true,
   },
   {
     id: 'email',

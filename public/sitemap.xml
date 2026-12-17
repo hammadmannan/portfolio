@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://hammadmannan.netlify.app/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://hammadmannan.netlify.app/images/profile.jpg</image:loc>
+      <image:title>Hammad Mannan — Front-End Web Developer &amp; SaaS UI Engineer</image:title>
+      <image:caption>Portrait of Hammad Mannan, Front-End Web Developer in Karachi, Pakistan</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://hammadmannan.netlify.app/llms.txt</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -12,25 +12,35 @@ export function Hero({ onOpenAi }: HeroProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden py-12 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div
-              className="mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium sm:text-sm"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-secondary)',
-              }}
-            >
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Primary identity column — profile image & Instagram-first socials immediately visible */}
+          <div className="order-2 lg:order-1 lg:col-span-8">
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <div
+                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium sm:text-sm"
+                style={{
+                  backgroundColor: 'var(--bg-elevated)',
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: 'var(--accent)' }}
+                  aria-hidden="true"
+                />
+                <span>{IDENTITY.availability}</span>
+              </div>
               <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: 'var(--accent)' }}
-                aria-hidden="true"
-              />
-              <span>{IDENTITY.availability}</span>
+                className="inline-flex items-center gap-1.5 text-xs font-medium sm:text-sm"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{IDENTITY.location}</span>
+              </span>
             </div>
 
             <h1
@@ -48,21 +58,24 @@ export function Hero({ onOpenAi }: HeroProps) {
             </h1>
 
             <p
-              className="mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
+              className="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
               style={{ color: 'var(--text-secondary)' }}
             >
               {IDENTITY.bio}
             </p>
 
-            <div
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              <span>Based in {IDENTITY.location}</span>
+            {/* High-visibility social links right above the fold (Instagram first) */}
+            <div className="mt-6">
+              <p
+                className="mb-2.5 text-xs font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Social Profiles
+              </p>
+              <SocialLinks variant="pill" />
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform duration-150 active:scale-95"
@@ -89,56 +102,56 @@ export function Hero({ onOpenAi }: HeroProps) {
                 <span>Ask AI About Hammad</span>
               </button>
             </div>
-
-            {/* High-visibility social bar in Hero */}
-            <div className="mt-8 pt-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-              <p
-                className="mb-3 text-xs font-semibold uppercase tracking-wider"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                Connect &amp; Verify Profiles
-              </p>
-              <SocialLinks variant="pill" />
-            </div>
           </div>
 
+          {/* Prominent Profile Image Card — appears first on mobile & right column on desktop */}
           <motion.div
-            initial={{ opacity: 0.9, y: 8 }}
+            initial={{ opacity: 0.95, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="lg:col-span-4"
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="order-1 lg:order-2 lg:col-span-4"
           >
-            <div className="surface-card rounded-3xl p-6">
-              <div className="flex items-center gap-4">
+            <div className="surface-card overflow-hidden rounded-3xl p-5">
+              <div
+                className="aspect-square w-full overflow-hidden rounded-2xl border"
+                style={{
+                  backgroundColor: 'var(--bg-secondary)',
+                  borderColor: 'var(--border-subtle)',
+                }}
+              >
                 <img
                   src="/images/profile.jpg"
-                  alt="Portrait of Hammad Mannan, Front-End Web Developer in Karachi"
-                  width={72}
-                  height={72}
-                  className="h-18 w-18 rounded-2xl object-cover"
-                  style={{ border: '1px solid var(--border-subtle)' }}
+                  alt="Hammad Mannan — Front-End Web Developer & SaaS UI Engineer in Karachi"
+                  width={365}
+                  height={381}
+                  loading="eager"
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-top"
                 />
-                <div className="min-w-0">
+              </div>
+
+              <div className="mt-4 flex items-center justify-between">
+                <div>
                   <p className="font-semibold" style={{ color: 'var(--text-primary)' }}>
                     {IDENTITY.fullName}
                   </p>
-                  <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                    SaaS UI &amp; Front-End
-                  </p>
-                  <p className="text-xs font-medium mt-0.5" style={{ color: 'var(--accent)' }}>
-                    Dotgix Technologies
+                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                    SaaS UI &amp; Front-End · Dotgix Technologies
                   </p>
                 </div>
               </div>
 
-              <dl className="mt-6 grid grid-cols-3 gap-3 border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
+              <dl
+                className="mt-4 grid grid-cols-3 gap-3 border-t pt-4"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
                 {IDENTITY.stats.map((stat) => (
                   <div key={stat.label}>
                     <dt className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
                       {stat.label}
                     </dt>
                     <dd
-                      className="mt-1 text-xl font-bold tracking-tight"
+                      className="mt-0.5 text-lg font-bold tracking-tight"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {stat.value}
