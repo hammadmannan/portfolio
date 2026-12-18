@@ -157,6 +157,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     badge: 'Automation Software',
     title: 'AutoMailer',
     subtitle: 'Email Automation, Outreach & Visual Template Builder',
+    image: '/images/automailer-work.png',
+    imageAlt: 'AutoMailer Smart Email Automation Suite interface built by Hammad Mannan',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Laravel', 'GrapesJS'],
     problem:
       'Outreach and operations teams needed an intuitive web platform to design responsive email templates and run automated sequences without wrestling with fragile HTML editors.',
