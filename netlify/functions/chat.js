@@ -254,7 +254,7 @@ export const handler = async (event) => {
   try {
     const isGeminiKey =
       process.env.LLM_PROVIDER === 'gemini' ||
-      (!process.env.LLM_API_URL && apiKey.startsWith('AIza'));
+      (!process.env.LLM_API_URL && (apiKey.startsWith('AIza') || apiKey.startsWith('AQ.')));
 
     const reply = isGeminiKey
       ? await callGemini(apiKey, messages, process.env.LLM_MODEL)
@@ -280,7 +280,6 @@ export const handler = async (event) => {
       body: JSON.stringify({
         error:
           'Unable to reach the AI assistant right now. Please try again in a moment or email thehammadmannan@gmail.com.',
-        detail: safeDetail,
       }),
     };
   }
