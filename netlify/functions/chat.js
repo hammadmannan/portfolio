@@ -114,7 +114,18 @@ async function callGemini(apiKey, messages, modelName) {
     parts: [{ text: msg.content }],
   }));
 
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    contents,
+    generationConfig: {
+      temperature: 0.3,
+      maxOutputTokens: 320,
+    },
+  });
+
+  let lastStatus = 500;
   let lastError = null;
+
   for (const model of candidates) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       model
@@ -126,14 +137,7 @@ async function callGemini(apiKey, messages, modelName) {
         'Content-Type': 'application/json',
         'x-goog-api-key': apiKey,
       },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents,
-        generationConfig: {
-          temperature: 0.3,
-          maxOutputTokens: 320,
-        },
-      }),
+      body: payload,
     });
 
     if (res.ok) {
@@ -143,16 +147,42 @@ async function callGemini(apiKey, messages, modelName) {
       return reply;
     }
 
+    lastStatus = res.status;
     const errText = await res.text().catch(() => '');
-    lastError = new Error(`Gemini error (${res.status} on ${model}): ${errText.slice(0, 200)}`);
+    lastError = new Error(`Gemini ${res.status} on ${model}: ${errText.slice(0, 180)}`);
 
-    // Retry with next model candidate only when the model ID is unavailable/not found
     if (res.status !== 404 && res.status !== 400) {
-      throw lastError;
+      break;
     }
   }
 
-  throw lastError || new Error('Gemini API request failed');
+  // Fallback for Google Cloud / Vertex AI Express AQ. keys
+  if (apiKey.startsWith('AQ.')) {
+    const vertexModel = modelName || 'gemini-2.5-flash';
+    const vertexUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(
+      vertexModel
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const vRes = await fetch(vertexUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    });
+
+    if (vRes.ok) {
+      const vData = await vRes.json();
+      const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (vReply) return vReply;
+    } else {
+      lastStatus = vRes.status;
+      const vErr = await vRes.text().catch(() => '');
+      lastError = new Error(`Vertex ${vRes.status}: ${vErr.slice(0, 180)}`);
+    }
+  }
+
+  const err = lastError || new Error('Gemini API request failed');
+  err.upstreamCode = `gemini-${lastStatus}`;
+  throw err;
 }
 
 async function callOpenAICompatible(apiKey, messages, apiUrl, modelName) {
@@ -276,13 +306,16 @@ export const handler = async (event) => {
   } catch (error) {
     const rawMsg = error instanceof Error ? error.message : String(error);
     const safeDetail = rawMsg.replace(/key=[^&\s]+/gi, 'key=***').slice(0, 220);
-    console.error('Portfolio chat function error:', safeDetail);
+    const upstreamCode =
+      error && typeof error === 'object' && 'upstreamCode' in error ? error.upstreamCode : 'unknown';
+    console.error('Portfolio chat function error:', upstreamCode, safeDetail);
     return {
       statusCode: 502,
       headers: CORS_HEADERS,
       body: JSON.stringify({
         error:
           'Unable to reach the AI assistant right now. Please try again in a moment or email thehammadmannan@gmail.com.',
+        reason: upstreamCode,
       }),
     };
   }
