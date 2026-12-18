@@ -105,38 +105,51 @@ function sanitizeHistory(history) {
 }
 
 async function callGemini(apiKey, messages, modelName) {
-  const model = modelName || 'gemini-2.0-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const candidates = modelName
+    ? [modelName]
+    : ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash'];
 
   const contents = messages.map((msg) => ({
     role: msg.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: msg.content }],
   }));
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents,
-      generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 320,
-      },
-    }),
-  });
+  let lastError = null;
+  for (const model of candidates) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  if (!res.ok) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents,
+        generationConfig: {
+          temperature: 0.3,
+          maxOutputTokens: 320,
+        },
+      }),
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!reply) throw new Error('Empty response from Gemini API');
+      return reply;
+    }
+
     const errText = await res.text().catch(() => '');
-    throw new Error(`LLM upstream error (${res.status}): ${errText.slice(0, 200)}`);
+    lastError = new Error(`Gemini error (${res.status} on ${model}): ${errText.slice(0, 200)}`);
+
+    // Retry with next model candidate only when the model ID is unavailable/not found
+    if (res.status !== 404 && res.status !== 400) {
+      throw lastError;
+    }
   }
 
-  const data = await res.json();
-  const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-  if (!reply) throw new Error('Empty response from Gemini API');
-  return reply;
+  throw lastError || new Error('Gemini API request failed');
 }
 
 async function callOpenAICompatible(apiKey, messages, apiUrl, modelName) {
@@ -223,7 +236,7 @@ export const handler = async (event) => {
     };
   }
 
-  const apiKey = process.env.LLM_API_KEY;
+  const apiKey = (process.env.LLM_API_KEY || '').trim();
   if (!apiKey) {
     return {
       statusCode: 503,
