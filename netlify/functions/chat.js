@@ -271,13 +271,16 @@ export const handler = async (event) => {
       body: JSON.stringify({ reply }),
     };
   } catch (error) {
-    console.error('Portfolio chat function error:', error);
+    const rawMsg = error instanceof Error ? error.message : String(error);
+    const safeDetail = rawMsg.replace(/key=[^&\s]+/gi, 'key=***').slice(0, 220);
+    console.error('Portfolio chat function error:', safeDetail);
     return {
       statusCode: 502,
       headers: CORS_HEADERS,
       body: JSON.stringify({
         error:
           'Unable to reach the AI assistant right now. Please try again in a moment or email thehammadmannan@gmail.com.',
+        detail: safeDetail,
       }),
     };
   }
