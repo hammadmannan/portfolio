@@ -120,13 +120,13 @@ export function Hero({ onOpenAi }: HeroProps) {
                 }}
               >
                 <img
-                  src="/images/profile.jpg"
+                  src="/images/profile.png"
                   alt="Hammad Mannan — Front-End Web Developer & SaaS UI Engineer in Karachi"
-                  width={365}
-                  height={381}
+                  width={1254}
+                  height={1254}
                   loading="eager"
                   fetchPriority="high"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
 
